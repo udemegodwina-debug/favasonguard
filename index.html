@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Favason Guard — Equity Kill-Switch for MT5</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════ NAV ═══════════════════════ -->
+  <nav class="nav" id="navbar">
+    <div class="nav__logo">
+      <span class="nav__logo-shield">⬡</span>
+      <span class="nav__logo-text">Favason<strong>Guard</strong></span>
+    </div>
+    <ul class="nav__links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#demo">Demo</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#report" class="nav__report-btn">Report Issue</a></li>
+    </ul>
+    <button class="nav__hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#features" class="mobile-link">Features</a></li>
+      <li><a href="#demo" class="mobile-link">Demo</a></li>
+      <li><a href="#pricing" class="mobile-link">Pricing</a></li>
+      <li><a href="#report" class="mobile-link">Report Issue</a></li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════ HERO ═══════════════════════ -->
+  <section class="hero" id="home">
+    <div class="hero__bg-grid"></div>
+    <div class="hero__glow hero__glow--1"></div>
+    <div class="hero__glow hero__glow--2"></div>
+
+    <div class="hero__content">
+      <div class="hero__badge">
+        <span class="hero__badge-dot"></span>
+        MT5 Expert Advisor · MQL5
+      </div>
+
+      <h1 class="hero__headline">
+        Your Account's<br />
+        <span class="hero__headline-gold">Last Line<br />of Defence.</span>
+      </h1>
+
+      <p class="hero__sub">
+        Favason Guard monitors your MT5 equity in real time and triggers an
+        automatic <strong>Kill-Switch</strong> the moment your daily drawdown
+        hits <strong>5%</strong> — protecting your prop firm account before
+        the damage is done.
+      </p>
+
+      <div class="hero__cta-group">
+        <a href="#pricing" class="btn btn--gold">Start Free Trial</a>
+        <a href="#demo" class="btn btn--ghost">Watch Demo</a>
+      </div>
+
+      <div class="hero__stats">
+        <div class="hero__stat">
+          <span class="hero__stat-num">5%</span>
+          <span class="hero__stat-label">Drawdown Trigger</span>
+        </div>
+        <div class="hero__stat-divider"></div>
+        <div class="hero__stat">
+          <span class="hero__stat-num">0ms</span>
+          <span class="hero__stat-label">Human Delay</span>
+        </div>
+        <div class="hero__stat-divider"></div>
+        <div class="hero__stat">
+          <span class="hero__stat-num">100%</span>
+          <span class="hero__stat-label">Automated</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__terminal">
+      <div class="terminal__bar">
+        <span class="t-dot t-dot--red"></span>
+        <span class="t-dot t-dot--yellow"></span>
+        <span class="t-dot t-dot--green"></span>
+        <span class="terminal__title">FavasonGuard.mq5 · Live</span>
+      </div>
+      <div class="terminal__body" id="terminalBody">
+        <div class="terminal__line"><span class="t-comment">// Favason Guard v1.0 — Active</span></div>
+        <div class="terminal__line"><span class="t-key">AccountBalance</span> <span class="t-op">=</span> <span class="t-num">$10,000.00</span></div>
+        <div class="terminal__line"><span class="t-key">DailyStart</span>     <span class="t-op">=</span> <span class="t-num">$10,000.00</span></div>
+        <div class="terminal__line t-blank"></div>
+        <div class="terminal__line"><span class="t-comment">// Monitoring equity...</span></div>
+        <div class="terminal__line terminal__line--anim" id="tLineEquity">
+          <span class="t-key">CurrentEquity</span>  <span class="t-op">=</span> <span class="t-num" id="tEquity">$9,750.00</span>
+        </div>
+        <div class="terminal__line terminal__line--anim" id="tLineDD">
+          <span class="t-key">DailyDrawdown</span>  <span class="t-op">=</span> <span class="t-warn" id="tDD">-2.50%</span>
+        </div>
+        <div class="terminal__line t-blank"></div>
+        <div class="terminal__line terminal__line--anim" id="tLineStatus">
+          <span class="t-comment">// Status: Watching...</span>
+        </div>
+        <div class="terminal__line terminal__line--kill hidden" id="tLineKill">
+          <span class="t-kill">⚡ KILL-SWITCH TRIGGERED — All trades closed.</span>
+        </div>
+        <div class="terminal__cursor">█</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ FEATURES ═══════════════════════ -->
+  <section class="features" id="features">
+    <div class="section-label">Core Capabilities</div>
+    <h2 class="section-title">Built for Prop Firm Rules.<br /><span class="gold">Unbreakable by Design.</span></h2>
+
+    <div class="features__grid">
+
+      <div class="feature-card feature-card--large">
+        <div class="feature-card__icon">⬡</div>
+        <h3>Real-Time Equity Monitor</h3>
+        <p>Continuously polls your MT5 account equity on every tick. No lag, no approximation — hard numbers, hard limits.</p>
+        <div class="feature-card__tag">Core Engine</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-card__icon">⚡</div>
+        <h3>Instant Kill-Switch</h3>
+        <p>When drawdown hits 5%, every open position is closed simultaneously. Zero hesitation.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-card__icon">🔒</div>
+        <h3>Trade Lock Mode</h3>
+        <p>After firing, blocks all new orders for the rest of the trading day. Your account stays safe.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-card__icon">📊</div>
+        <h3>Daily Reset Logic</h3>
+        <p>Balance baseline resets at midnight server time. Every new day is a clean slate — automatically.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-card__icon">⚙️</div>
+        <h3>Zero Config Required</h3>
+        <p>Drag the <code>.ex5</code> file onto any chart. It works. No complex setup, no coding knowledge needed.</p>
+      </div>
+
+      <div class="feature-card feature-card--accent">
+        <div class="feature-card__icon">🏆</div>
+        <h3>Prop Firm Compatible</h3>
+        <p>Designed around the drawdown rules of FTMO, MyForexFunds, and The5%ers. Pass your challenge, keep your account.</p>
+        <div class="feature-card__logos">
+          <span>FTMO</span><span>MFF</span><span>The5%ers</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ HOW IT WORKS ═══════════════════════ -->
+  <section class="how" id="how">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">Three Steps to <span class="gold">Protected Capital.</span></h2>
+
+    <div class="how__steps">
+      <div class="how__step">
+        <div class="how__step-num">01</div>
+        <div class="how__step-body">
+          <h3>Download & Attach</h3>
+          <p>Download the <code>.ex5</code> file from your Drive link and drag it onto any MT5 chart. No installation wizard needed.</p>
+        </div>
+      </div>
+      <div class="how__connector"></div>
+      <div class="how__step">
+        <div class="how__step-num">02</div>
+        <div class="how__step-body">
+          <h3>Guard Activates</h3>
+          <p>Favason Guard begins monitoring your real-time equity vs. your daily opening balance every single tick.</p>
+        </div>
+      </div>
+      <div class="how__connector"></div>
+      <div class="how__step">
+        <div class="how__step-num">03</div>
+        <div class="how__step-body">
+          <h3>Kill-Switch Fires</h3>
+          <p>At exactly 5% drawdown, all trades close. Trading is locked. Your prop firm account survives the day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ DEMO ═══════════════════════ -->
+  <section class="demo" id="demo">
+    <div class="section-label">Live Demo</div>
+    <h2 class="section-title">See It <span class="gold">In Action.</span></h2>
+
+    <div class="demo__player">
+      <div class="demo__overlay" id="demoOverlay">
+        <button class="demo__play-btn" id="playBtn" aria-label="Play demo video">
+          <div class="demo__play-icon">▶</div>
+        </button>
+        <p class="demo__coming">Full demo video coming soon.<br />Click to preview the Kill-Switch animation.</p>
+      </div>
+      <div class="demo__video-area" id="demoVideoArea">
+        <!-- Replace src with your real YouTube embed URL -->
+        <iframe
+          id="demoIframe"
+          class="hidden"
+          src=""
+          data-src="https://www.youtube.com/embed/YOUR_VIDEO_ID?autoplay=1"
+          title="Favason Guard Demo"
+          frameborder="0"
+          allow="autoplay; encrypted-media"
+          allowfullscreen>
+        </iframe>
+        <div class="demo__mock-screen hidden" id="demoMock">
+          <div class="demo__mock-header">
+            <span>MetaTrader 5 — Demo Account</span>
+            <span class="demo__mock-live">● LIVE</span>
+          </div>
+          <div class="demo__mock-body">
+            <div class="demo__mock-row">
+              <span>Equity</span>
+              <span id="mockEquity" class="demo__mock-val">$10,000.00</span>
+            </div>
+            <div class="demo__mock-row">
+              <span>Drawdown</span>
+              <span id="mockDD" class="demo__mock-val demo__mock-warn">0.00%</span>
+            </div>
+            <div class="demo__mock-row">
+              <span>Open Trades</span>
+              <span id="mockTrades" class="demo__mock-val">3</span>
+            </div>
+            <div class="demo__mock-row">
+              <span>Guard Status</span>
+              <span id="mockStatus" class="demo__mock-val demo__mock-green">● WATCHING</span>
+            </div>
+          </div>
+          <div class="demo__mock-kill hidden" id="mockKill">
+            ⚡ KILL-SWITCH ACTIVATED — All Positions Closed
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ PRICING ═══════════════════════ -->
+<section id="pricing" class="pricing">
+    <!-- $20 Tier -->
+    <div class="card">
+        <h3>Starter</h3>
+        <div class="price">$20</div>
+        <ul>
+            <li>Full Kill-Switch EA</li>
+            <li>Standard Email Support</li>
+            <li>PDF User Manual</li>
+        </ul>
+        <a href="YOUR_GUMROAD_LINK" class="btn-gold">Buy Now</a>
+    </div>
+
+    <!-- $38 Tier -->
+    <div class="card featured">
+        <div class="badge">Most Popular</div>
+        <h3>Pro</h3>
+        <div class="price">$38</div>
+        <ul>
+            <li>Full Kill-Switch EA</li>
+            <li>Priority Support (Under 12h)</li>
+            <li><strong>Free Lifetime Updates</strong></li>
+        </ul>
+        <a href="YOUR_GUMROAD_LINK" class="btn-gold">Buy Now</a>
+    </div>
+
+    <!-- $60 Tier -->
+    <div class="card">
+        <h3>Lifetime</h3>
+        <div class="price">$60</div>
+        <ul>
+            <li>Full Kill-Switch EA</li>
+            <li><strong>Private Telegram Access</strong></li>
+            <li>1-on-1 Setup Assistance</li>
+        </ul>
+        <a href="YOUR_GUMROAD_LINK" class="btn-gold">Buy Now</a>
+    </div>
+</section>
+
+
+  <!-- ═══════════════════════ REPORT ISSUE ═══════════════════════ -->
+  <section class="report" id="report">
+    <div class="section-label">Support</div>
+    <h2 class="section-title">Found a Bug?<br /><span class="gold">We Want to Know.</span></h2>
+    <p class="report__sub">Favason Guard is actively maintained. Report issues directly to the developer and we'll respond within 24 hours.</p>
+
+    <form class="report-form" id="reportForm" novalidate>
+      <div class="report-form__row">
+        <div class="report-form__group">
+          <label for="r-name">Your Name</label>
+          <input type="text" id="r-name" name="name" placeholder="John Trader" required />
+        </div>
+        <div class="report-form__group">
+          <label for="r-email">Your Email</label>
+          <input type="email" id="r-email" name="email" placeholder="you@example.com" required />
+        </div>
+      </div>
+      <div class="report-form__group">
+        <label for="r-plan">Your Plan</label>
+        <select id="r-plan" name="plan">
+          <option value="">Select plan (optional)</option>
+          <option>Starter</option>
+          <option>Pro</option>
+          <option>Elite</option>
+          <option>Free Trial</option>
+        </select>
+      </div>
+      <div class="report-form__group">
+        <label for="r-issue">Describe the Issue</label>
+        <textarea id="r-issue" name="issue" rows="5" placeholder="e.g. Kill-switch fired at 4.2% drawdown instead of 5%..." required></textarea>
+      </div>
+      <button type="submit" class="btn btn--gold btn--full">Send Report to Developer</button>
+      <p class="report-form__note">This will open your email client pre-filled with your report.</p>
+    </form>
+  </section>
+
+  <!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="nav__logo-shield">⬡</span>
+        <span class="nav__logo-text">Favason<strong>Guard</strong></span>
+      </div>
+      <p class="footer__tagline">Protecting prop firm accounts, one tick at a time.</p>
+      <div class="footer__links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#demo">Demo</a>
+        <a href="mailto:favasonguard01@gmail.com">Contact</a>
+      </div>
+      <p class="footer__legal">
+        © 2025 Favason Guard. Trading involves substantial risk of loss.
+        This EA does not guarantee profits. Use responsibly.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script
+</body>
+</html>
